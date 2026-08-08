@@ -1,5 +1,5 @@
 {
-  "name": "@oliverlorenz/<REPO_NAME>",
+  "name": "@oliverlorenz/lib-instagram",
   "version": "1.0.0",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -39,16 +39,20 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/oliverlorenz/<REPO_NAME>.git"
+    "url": "git+https://github.com/oliverlorenz/lib-instagram.git"
   },
-  "keywords": [],
+  "keywords": [
+    "instagram",
+    "playwright",
+    "scraper"
+  ],
   "author": "",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/oliverlorenz/<REPO_NAME>/issues"
+    "url": "https://github.com/oliverlorenz/lib-instagram/issues"
   },
-  "homepage": "https://github.com/oliverlorenz/<REPO_NAME>#readme",
-  "description": "",
+  "homepage": "https://github.com/oliverlorenz/lib-instagram#readme",
+  "description": "TypeScript library for browsing and downloading Instagram profiles, posts, stories, and hashtags, driven by a real browser via Playwright.",
   "engines": {
     "node": ">=22.0.0"
   },

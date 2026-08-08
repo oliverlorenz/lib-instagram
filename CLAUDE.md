@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-TypeScript library template. Published as `@oliverlorenz/<REPO_NAME>` to the GitHub npm registry.
+TypeScript library for browsing and downloading Instagram profiles, posts, stories, and hashtags, driven by a real browser via Playwright — a pure-TypeScript reimplementation of `@oliverlorenz/lib-instaloader`'s feature set. Published as `@oliverlorenz/lib-instagram` to the GitHub npm registry.
 
 ## Commands
 
