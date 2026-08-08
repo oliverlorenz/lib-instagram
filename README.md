@@ -74,3 +74,31 @@ await browser.close();
 human-readable counts (e.g. `"686M"`), so they're approximate for large
 accounts. `getPosts` only returns the first page Instagram renders without
 scrolling — further pagination isn't implemented yet.
+
+### Downloading a post
+
+`PostService` downloads a post's image media (single image or every item of
+a carousel) given its shortcode — the same shortcode `ProfileService.getPosts`
+returns.
+
+```typescript
+import { BrowserService, PostService } from '@oliverlorenz/lib-instagram';
+
+const browser = BrowserService.createInstance({ headless: true });
+await browser.launch();
+
+const postService = PostService.createInstance(browser);
+const filePaths = await postService.downloadPostOrFail('CxShortcode123', './downloads');
+
+await browser.close();
+```
+
+**Video posts (reels and video posts) are not downloadable yet** —
+`downloadPost` throws `PostVideoDownloadNotSupportedError` for them.
+Instagram serves video as signed, byte-range-chunked CDN requests assembled
+client-side via the Media Source Extensions API, not a single fetchable file
+URL, and the underlying CDN URLs return `403` when requested outside the
+browser session that discovered them. Downloading video reliably needs
+either full in-browser playback capture or reconstructing the adaptive
+stream, which is meaningfully more involved than image download — tracked
+as a follow-up rather than bundled in here.
