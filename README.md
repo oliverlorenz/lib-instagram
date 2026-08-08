@@ -14,7 +14,7 @@ npx playwright install chromium
 ## Usage
 
 ```typescript
-import { BrowserService } from '@oliverlorenz/lib-instagram';
+import { BrowserService, SessionService } from '@oliverlorenz/lib-instagram';
 
 const browser = BrowserService.createInstance({ headless: true });
 await browser.launch();
@@ -24,3 +24,29 @@ await browser.navigateOrFail(page, 'https://www.instagram.com/');
 
 await browser.close();
 ```
+
+### Logging in
+
+Instagram's post/profile data requires an authenticated session. Rather than
+scripting credential entry (which looks more automated and is more likely to
+trip Instagram's bot detection), `SessionService` opens a **headed** browser
+window backed by a persistent context and waits for you to log in manually —
+solving any 2FA/checkpoint challenge yourself, exactly as a real user would.
+Once logged in, the session is retained automatically in the context's
+`userDataDir` and survives across separate invocations — no session file to
+manage.
+
+```typescript
+import { BrowserService, SessionService } from '@oliverlorenz/lib-instagram';
+
+const browser = BrowserService.createInstance({ headless: false });
+await browser.launch();
+
+const session = SessionService.createInstance(browser);
+await session.loginOrFail(); // waits for you to log in in the opened window
+
+await browser.close();
+```
+
+On later runs, reuse the same `userDataDir` and `session.isLoggedIn()` will
+return `true` without prompting again.
