@@ -102,3 +102,30 @@ browser session that discovered them. Downloading video reliably needs
 either full in-browser playback capture or reconstructing the adaptive
 stream, which is meaningfully more involved than image download — tracked
 as a follow-up rather than bundled in here.
+
+### Browsing a hashtag
+
+`HashtagService` extracts post/reel shortcodes from a hashtag's explore
+page.
+
+```typescript
+import { BrowserService, HashtagService } from '@oliverlorenz/lib-instagram';
+
+const browser = BrowserService.createInstance({ headless: false });
+await browser.launch();
+
+const hashtagService = HashtagService.createInstance(browser);
+const posts = await hashtagService.getPostsOrFail('nature', { limit: 12 });
+
+await browser.close();
+```
+
+**Hashtag pages require a logged-in session much more aggressively than
+profile or post pages.** In testing, unauthenticated requests to hashtag
+pages were inconsistently redirected to Instagram's login page — even for
+popular, definitely-existing hashtags, and the gating got stricter after a
+few requests in the same session. `getPosts`/`getPostsOrFail` throw
+`HashtagLoginRequiredError` when this happens; log in with `SessionService`
+(headed browser, same `userDataDir`) before calling this domain. This
+matches the exact failure mode that motivated replacing
+`lib-instaloader`'s API-based hashtag lookup in the first place.
