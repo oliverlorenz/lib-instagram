@@ -50,3 +50,27 @@ await browser.close();
 
 On later runs, reuse the same `userDataDir` and `session.isLoggedIn()` will
 return `true` without prompting again.
+
+### Reading a profile
+
+`ProfileService` reads a profile's basic metadata and the shortcodes of its
+first page of posts from the rendered profile page — public profiles work
+without being logged in.
+
+```typescript
+import { BrowserService, ProfileService } from '@oliverlorenz/lib-instagram';
+
+const browser = BrowserService.createInstance({ headless: true });
+await browser.launch();
+
+const profileService = ProfileService.createInstance(browser);
+const profile = await profileService.getProfileOrFail('instagram');
+const posts = await profileService.getPostsOrFail('instagram', { limit: 12 });
+
+await browser.close();
+```
+
+`followers`/`followees`/`mediacount` are parsed from Instagram's
+human-readable counts (e.g. `"686M"`), so they're approximate for large
+accounts. `getPosts` only returns the first page Instagram renders without
+scrolling — further pagination isn't implemented yet.
