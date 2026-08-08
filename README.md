@@ -8,10 +8,19 @@ To install lib-instagram, use npm:
 
 ```bash
 npm install @oliverlorenz/lib-instagram
+npx playwright install chromium
 ```
 
 ## Usage
 
 ```typescript
-import {} from '@oliverlorenz/lib-instagram';
+import { BrowserService } from '@oliverlorenz/lib-instagram';
+
+const browser = BrowserService.createInstance({ headless: true });
+await browser.launch();
+
+const page = await browser.openPageOrFail();
+await browser.navigateOrFail(page, 'https://www.instagram.com/');
+
+await browser.close();
 ```
