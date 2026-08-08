@@ -129,3 +129,30 @@ few requests in the same session. `getPosts`/`getPostsOrFail` throw
 (headed browser, same `userDataDir`) before calling this domain. This
 matches the exact failure mode that motivated replacing
 `lib-instaloader`'s API-based hashtag lookup in the first place.
+
+### Listing a profile's story highlights
+
+`StoryService.getHighlights` reads the title, ID, and cover image of each
+highlight reel shown on a profile page — this works without being logged
+in, the same as `ProfileService`.
+
+```typescript
+import { BrowserService, StoryService } from '@oliverlorenz/lib-instagram';
+
+const browser = BrowserService.createInstance({ headless: true });
+await browser.launch();
+
+const storyService = StoryService.createInstance(browser);
+const highlights = await storyService.getHighlightsOrFail('instagram');
+
+await browser.close();
+```
+
+**Fetching actual story or highlight content (`getStories`) is not
+implemented yet** — it always rejects with `StoryViewingNotSupportedError`.
+Unlike every other domain in this library, Instagram serves *zero* story
+content to an unauthenticated request (just a generic "log in to see this"
+teaser), so there was no way to verify an authenticated story-viewer's DOM
+structure well enough to implement extraction reliably. `getHighlights`
+above is the one part of this domain that could be verified without a login
+wall in the way.
