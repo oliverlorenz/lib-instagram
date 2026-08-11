@@ -156,3 +156,29 @@ teaser), so there was no way to verify an authenticated story-viewer's DOM
 structure well enough to implement extraction reliably. `getHighlights`
 above is the one part of this domain that could be verified without a login
 wall in the way.
+
+### Browsing a location
+
+`LocationService` extracts post/reel shortcodes from a location's explore
+page. There's no location search/lookup here — the numeric location ID has
+to come from Instagram directly (e.g. from a post's location tag).
+
+```typescript
+import { BrowserService, LocationService } from '@oliverlorenz/lib-instagram';
+
+const browser = BrowserService.createInstance({ headless: false });
+await browser.launch();
+
+const locationService = LocationService.createInstance(browser);
+const posts = await locationService.getPostsOrFail('212988663', { limit: 12 }); // New York City
+
+await browser.close();
+```
+
+**Location pages require a logged-in session.** In testing, even popular
+locations (New York City, London, Los Angeles) rendered a page shell with
+zero posts and zero images when not logged in — no redirect or error, just
+an empty grid. `getPosts` returns `undefined` in that case, same as for a
+genuinely nonexistent location ID (also verified: invalid IDs render a
+distinct "page couldn't load" state). Log in with `SessionService` first.
+This matches `lib-instaloader`'s own experience with its location endpoint.
